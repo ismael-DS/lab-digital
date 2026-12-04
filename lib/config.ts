@@ -5,7 +5,7 @@ export const GRUPO_URL = 'https://chat.whatsapp.com/JC6UwJsjDeN7Jzq1qKDesI';
 
 // Endereço do Apps Script que grava o formulário na planilha (veja apps-script/LEIA-ME.md).
 // Enquanto estiver vazio, o formulário funciona em modo de teste e não envia nada.
-export const FORM_ENDPOINT = '';
+export const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxXFUDKEdvyU4jH9JAULF5CEydkzyI4tFE-d1evfk6FTbdOPgAyscEIiFhamTOZ7-oB4w/exec';
 
 // Nome curto e @ do perfil central que recebe os pedidos de collab.
 export const PERFIL_NOME = 'Afropin';
