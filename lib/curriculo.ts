@@ -82,6 +82,8 @@ export const AULAS: Aula[] = [
       certo: 'Mandar no grupo com 🔍 CHECAGEM, ajustar o que a galera pedir e só aí postar e chamar o Afropin.',
       ferramenta: { nome: 'Kit de bolso: os marcadores e as etiquetas pra consultar sempre que for produzir', url: '/lab/kit/' },
       treino: 'Bota 📡 na tua etiqueta e manda um "cheguei" no grupo, dizendo qual trilha tá te chamando mais.',
+
+      videoYoutubeId: '4SuhuzWrhLE',
     },
   },
   a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab: para quem falamos, contra o quê, e o que não fazemos (fake news, ataque pessoal, moralismo no lugar de luta de classes).'),
