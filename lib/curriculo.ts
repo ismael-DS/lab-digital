@@ -63,7 +63,27 @@ const a = (id: string, trilha: TrilhaId, nivel: Aula['nivel'], titulo: string, r
 
 export const AULAS: Aula[] = [
   // Base Comum
-  a('b1', 'base', 0, 'O que é o Lab e como funciona', 'O caminho completo: aulas, missões, marcadores do fluxo, etiquetas, collab com o Afropin e a Roda de Produção.', true),
+  {
+    ...a('b1', 'base', 0, 'O que é o Lab e como funciona', 'O caminho completo: aulas, missões, marcadores do fluxo, etiquetas, collab com o Afropin e a Roda de Produção.', true),
+    conteudo: {
+      gancho:
+        'Camarada, a direita não posta mais que a gente porque tem razão. Posta mais porque tem método. O Lab Digital é o nosso método: aqui tu aprende produzindo de verdade, e cada missão vira uma peça que vai ao ar.',
+      passos: [
+        'O que é o Lab: uma formação gratuita pra produzir vídeo curto e carrossel de esquerda, só com o celular. Você estuda no seu ritmo e produz junto com os compas do grupo.',
+        'O caminho: primeiro a Base Comum, que é obrigatória. Depois tudo abre: o módulo Alcance e as trilhas Roteiro, Vídeo e Design, cada uma com 3 níveis. A ordem das aulas quem escolhe é tu.',
+        'Como se sobe de nível: não é assistindo aula, companheiro, é com missão aprovada. Cada nível termina numa missão, e toda missão é uma peça real.',
+        'Onde a produção acontece: no grupo do WhatsApp. Toda mensagem de produção começa com o marcador da etapa: 💡 PAUTA → 📝 ROTEIRO → 🔍 CHECAGEM → 📦 PRONTO → 📲 NO AR.',
+        'Sua etiqueta no grupo: coloca 📡 agora. Quando tua pauta da Base for aprovada, troca pro emoji da tua trilha + 🌱 (ex.: ✍️🌱). A cada missão aprovada, a etiqueta sobe.',
+        'Como a peça vai ao ar: depois da checagem, você publica no seu perfil (que precisa estar público) e convida o @marxismo_afropindorama pra collab. A checagem responde em até 24h.',
+        'Roda de Produção: um encontro opcional pelo grupo pra analisar as peças da turma. Cola lá, compa, nem que seja só pra ouvir.',
+        'Teu progresso: fica salvo no celular. Se trocar de aparelho, usa o link de progresso. E cada missão aprovada libera um card no teu álbum.',
+      ],
+      errado: 'Fazer a peça, postar direto no seu perfil e só depois chamar o Afropin pra collab.',
+      certo: 'Mandar no grupo com 🔍 CHECAGEM, ajustar o que os camaradas pedirem e só então publicar e convidar o Afropin.',
+      ferramenta: { nome: 'Kit de bolso: marcadores e etiquetas pra consultar sempre que for produzir', url: '/lab/kit/' },
+      treino: 'Coloca 📡 na tua etiqueta e manda no grupo um "cheguei", dizendo qual trilha tá te chamando mais.',
+    },
+  },
   a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab: para quem falamos, contra o quê, e o que não fazemos (fake news, ataque pessoal, moralismo no lugar de luta de classes).'),
   a('b3', 'base', 0, 'Segurança digital para quem produz', 'Produzir sem expor rosto, voz, casa ou rotina; verificação em duas etapas; como moderar comentários e o que fazer diante de ataques organizados e denúncias em massa.'),
   a('b4', 'base', 0, 'Como o Instagram distribui conteúdo', 'O que faz uma peça chegar longe: retenção, compartilhamento, salvamento; diferença entre Reels e carrossel.'),

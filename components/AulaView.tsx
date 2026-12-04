@@ -102,7 +102,11 @@ export default function AulaView({ aula }: { aula: Aula }) {
           </section>
           <section className="aula-bloco">
             <span className="num">04 · ferramenta</span>
-            {c.ferramenta.url ? (
+            {c.ferramenta.url?.startsWith('/') ? (
+              <Link href={c.ferramenta.url} className="cartao" style={{ textDecoration: 'none', color: 'var(--terra)' }}>
+                {c.ferramenta.nome} →
+              </Link>
+            ) : c.ferramenta.url ? (
               <a href={c.ferramenta.url} target="_blank" rel="noopener noreferrer" className="cartao" style={{ textDecoration: 'none', color: 'var(--terra)' }}>
                 {c.ferramenta.nome} ↗
               </a>
