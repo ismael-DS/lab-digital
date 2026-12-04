@@ -86,7 +86,30 @@ export const AULAS: Aula[] = [
       videoYoutubeId: '4SuhuzWrhLE',
     },
   },
-  a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab: para quem falamos, contra o quê, e o que não fazemos (fake news, ataque pessoal, moralismo no lugar de luta de classes).'),
+  {
+    ...a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab: para quem falamos, contra o quê, e o que não fazemos (fake news, ataque pessoal, moralismo no lugar de luta de classes).'),
+    conteudo: {
+      gancho:
+        'Camarada, todo conteúdo tem lado. Quem diz que não tem só tá escondendo o dele. Essa aula é sobre o nosso: pra quem a gente fala, com que olhar e o que a gente nunca faz. É daqui que sai o "linha política ok" que tu vai ver em todo checklist.',
+      passos: [
+        'Pra quem a gente fala: não é pra militância que já tá convencida. É pra classe trabalhadora que ainda não tá com a gente: a juventude da quebrada, o entregador, a professora, o tio do zap. Fala com eles, não sobre eles.',
+        'Nosso eixo é a luta de classes. Toda pauta, compa, a gente pergunta: quem ganha, quem perde e quem paga a conta?',
+        'A questão racial e indígena entra onde ela é parte da história, e no Brasil ela é parte de muita coisa. Mas não é carimbo pra colar em tudo: usa quando ela explica a pauta, não pra enfeitar.',
+        'O alvo da crítica é o capital, a burguesia, a direita organizada e as instituições que sustentam isso. Nunca o trabalhador que pensa diferente: o tio do zap é alguém pra ganhar, não pra humilhar.',
+        'Sobre o PT e a esquerda institucional, nossa posição é combativa. A gente critica pelas escolhas políticas: ajuste fiscal, alianças, o que foi prometido e não entregue. Sem moralismo: nada de "bando de ladrão" ou "traidor", porque esse é o discurso da direita e só fortalece ela.',
+        'A gente fala de tudo, mas cada assunto tem uma linha. Se a pauta é sensível e tu não sabe qual é a nossa posição, levanta no grupo antes de produzir. A linha a gente constrói junto.',
+        'As linhas vermelhas, que nunca passam na checagem: informação falsa ou sem fonte; ataque pessoal ou exposição de gente comum; racismo, machismo, LGBTfobia ou capacitismo, nem de brincadeira; humilhar a própria classe; e incitar violência, que além de errado dá problema jurídico pra quem posta.',
+      ],
+      errado: '"O PT é um bando de traidor vendido." Moraliza, não explica nada e repete o discurso da direita.',
+      certo: '"O ajuste fiscal aperta o investimento social pra garantir o pagamento de juros. Quem paga essa conta é a gente." Critica a escolha política e mostra quem perde.',
+      ferramenta: {
+        nome: 'O teste da linha: responde antes de mandar pra checagem. É o mesmo teste que a checagem usa.',
+        prompt:
+          'TESTE DA LINHA\n1. Fica claro quem ganha, quem perde e quem paga a conta?\n2. A crítica mira o capital, a direita ou uma escolha política, e não o trabalhador comum?\n3. Tem fonte pra cada fato?\n4. Passa longe de todas as linhas vermelhas?\n5. Se a pauta é sensível, a nossa linha sobre ela já foi combinada no grupo?\nTudo sim? Manda pra checagem.',
+      },
+      treino: 'Pega uma notícia da semana e responde as 5 perguntas do teste da linha sobre ela. Se travar em alguma, puxa o assunto no grupo.',
+    },
+  },
   a('b3', 'base', 0, 'Segurança digital para quem produz', 'Produzir sem expor rosto, voz, casa ou rotina; verificação em duas etapas; como moderar comentários e o que fazer diante de ataques organizados e denúncias em massa.'),
   a('b4', 'base', 0, 'Como o Instagram distribui conteúdo', 'O que faz uma peça chegar longe: retenção, compartilhamento, salvamento; diferença entre Reels e carrossel.'),
   a('b5', 'base', 0, 'De onde vem a pauta', 'Pauta quente, de formação e local (bairro, cidade, categoria); como achar o recorte; a ficha de pauta.'),
