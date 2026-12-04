@@ -1,0 +1,11 @@
+{
+  // Site estático: a Cloudflare gera o site com `npm run build` e serve a pasta `out`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lab-digital",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
