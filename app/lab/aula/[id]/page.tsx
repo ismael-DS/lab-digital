@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import AulaView from '@/components/AulaView';
+import AulaTelas from '@/components/AulaTelas';
 import { AULAS, aulaPorId } from '@/lib/curriculo';
 
 export function generateStaticParams() {
@@ -16,5 +17,6 @@ export default async function PaginaAula({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const aula = aulaPorId(id);
   if (!aula) notFound();
+  if (aula.conteudo?.telas?.length) return <AulaTelas aula={aula} />;
   return <AulaView aula={aula} />;
 }

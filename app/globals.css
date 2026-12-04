@@ -140,3 +140,62 @@ h1, h2, h3 { margin: 0; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--terra); color: var(--formigueiro); padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 50; }
 
 :focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+/* ---------- Aula em telas ---------- */
+.player { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding: 12px 20px 20px; position: relative; overflow: hidden; background-image: repeating-linear-gradient(0deg, rgba(243,231,216,.022) 0 1px, transparent 1px 4px); }
+.player::before { content: ''; position: absolute; width: 340px; height: 90px; top: -40px; right: -170px; transform: rotate(38deg); background: var(--ferrugem); opacity: .85; pointer-events: none; }
+.segmentos { display: flex; gap: 4px; position: relative; z-index: 1; }
+.segmentos i { flex: 1; height: 3px; border-radius: 2px; background: rgba(243,231,216,.15); overflow: hidden; position: relative; }
+.segmentos i.cheio { background: var(--ambar); }
+.segmentos i.atual::after { content: ''; position: absolute; inset: 0; background: var(--ambar); transform-origin: left; animation: enche .5s ease-out forwards; }
+@keyframes enche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.player-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 4px; position: relative; z-index: 1; }
+.player-topo .mono { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-icone { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--linha-2); background: transparent; color: var(--terra); cursor: pointer; flex-shrink: 0; }
+.player-icone[aria-pressed='false'] { color: var(--terra-3); }
+.player-palco { flex: 1; display: flex; animation: telaEntra .45s cubic-bezier(.2,.8,.2,1); position: relative; z-index: 1; }
+@keyframes telaEntra { from { opacity: 0; transform: translateY(18px); filter: brightness(1.6); } to { opacity: 1; transform: none; filter: none; } }
+.tela-centro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; padding: 16px 0; width: 100%; }
+.tela-titulo { font-family: var(--font-titulo); font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -1px; }
+.tela-frase { font-family: var(--font-titulo); font-weight: 700; font-size: 34px; line-height: 1.12; letter-spacing: -.5px; margin: 0; }
+.tela-apoio { color: var(--terra-2); font-size: 18px; margin: 0; }
+.tela-mini { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--terra-3); }
+.tela-pergunta { font-family: var(--font-titulo); font-weight: 700; font-size: 28px; line-height: 1.15; }
+.tela-afirmacao { font-family: var(--font-titulo); font-weight: 500; font-size: 26px; line-height: 1.25; margin: 0; }
+.tela-rotulo { font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--ambar); }
+.tela-rotulo.alerta { color: var(--ferrugem-texto); }
+.tela-dica { font-size: 13px; color: var(--terra-3); margin: 0; }
+.aceso { color: var(--ambar); display: inline-block; animation: acende .6s ease-out both; }
+@keyframes acende { 0% { color: var(--terra); text-shadow: none; } 50% { text-shadow: 0 0 18px rgba(232,154,44,.8); } 100% { color: var(--ambar); text-shadow: 0 0 0 transparent; } }
+.tela-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tela-lista li { display: flex; gap: 14px; align-items: baseline; background: var(--card); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; font-size: 18px; font-weight: 500; }
+.tela-lista li .mono { color: var(--ambar); font-size: 13px; }
+.tela-lista.alerta li { border-color: rgba(184,58,27,.6); }
+.tela-lista.alerta li .mono { color: var(--ferrugem-texto); }
+.entra { animation: telaEntra .4s cubic-bezier(.2,.8,.2,1); }
+.opcoes-tela { display: flex; flex-direction: column; gap: 10px; }
+.duas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; width: 100%; }
+.opcao-tela { min-height: 56px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--linha-2); background: var(--card); color: var(--terra); font-size: 16px; font-weight: 500; text-align: left; cursor: pointer; transition: transform .12s, background .2s, border-color .2s, opacity .2s; }
+.duas .opcao-tela { text-align: center; font-family: var(--font-titulo); font-weight: 700; font-size: 20px; }
+.opcao-tela:active { transform: scale(.98); }
+.opcao-tela.certa { border-color: var(--ambar); background: rgba(232,154,44,.16); animation: pulsa .5s; }
+.opcao-tela.errada { border-color: var(--ferrugem); background: rgba(184,58,27,.18); animation: treme .4s; }
+.opcao-tela.apagada { opacity: .4; }
+.opcao-tela:disabled { cursor: default; }
+@keyframes pulsa { 50% { transform: scale(1.03); } }
+@keyframes treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.retorno { border-radius: 12px; padding: 14px 16px; font-size: 16px; line-height: 1.5; margin: 0; width: 100%; }
+.retorno.ok { background: rgba(232,154,44,.1); border: 1px solid rgba(232,154,44,.5); }
+.retorno.nao { background: rgba(184,58,27,.12); border: 1px solid rgba(184,58,27,.6); }
+.retorno-certa { display: block; margin-top: 8px; color: var(--ambar); }
+.player-rodape { display: flex; gap: 10px; align-items: center; position: relative; z-index: 1; }
+.player-voltar { width: 52px; height: 48px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--linha-2); background: transparent; color: var(--terra); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.player-voltar:disabled { opacity: .3; cursor: default; }
+.player-lista { align-self: center; font-size: 13px; color: var(--terra-3); position: relative; z-index: 1; }
+.sinal-final { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 8px; }
+.sinal-final i { width: 18px; background: var(--ambar); border-radius: 3px; transform-origin: bottom; animation: sobe .5s cubic-bezier(.2,.8,.2,1) both; }
+.sinal-final i:nth-child(1) { height: 30px; animation-delay: .1s; }
+.sinal-final i:nth-child(2) { height: 50px; animation-delay: .25s; }
+.sinal-final i:nth-child(3) { height: 70px; animation-delay: .4s; }
+@keyframes sobe { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .player-palco, .entra, .aceso, .sinal-final i, .segmentos i.atual::after { animation: none !important; } }

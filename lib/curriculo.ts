@@ -4,7 +4,19 @@
 
 export type TrilhaId = 'base' | 'alcance' | 'roteiro' | 'video' | 'design';
 
+export type Tela =
+  | { tipo: 'abertura'; titulo: string; texto?: string }
+  | { tipo: 'frase'; texto: string; apoio?: string } // *palavra* = destaque
+  | { tipo: 'lista'; titulo: string; itens: string[]; alerta?: boolean }
+  | { tipo: 'escolha'; pergunta: string; opcoes: { texto: string; certa?: boolean; explicacao: string }[] }
+  | { tipo: 'certoerrado'; afirmacao: string; verdadeiro: boolean; explicacao: string }
+  | { tipo: 'teste'; titulo: string; perguntas: string[]; copiar?: string }
+  | { tipo: 'treino'; texto: string }
+  | { tipo: 'video'; youtubeId: string };
+
 export type AulaConteudo = {
+  telas?: Tela[]; // aula em telas (formato interativo)
+  apenasVideo?: boolean; // mostra só o vídeo, sem o texto
   gancho: string;
   passos: string[];
   certo: string;
@@ -84,6 +96,7 @@ export const AULAS: Aula[] = [
       treino: 'Bota 📡 na tua etiqueta e manda um "cheguei" no grupo, dizendo qual trilha tá te chamando mais.',
 
       videoYoutubeId: '4SuhuzWrhLE',
+      apenasVideo: true,
     },
   },
   {
@@ -108,6 +121,65 @@ export const AULAS: Aula[] = [
           'TESTE DA LINHA\n1. Fica claro quem ganha, quem perde e quem paga a conta?\n2. A crítica mira o capital, a direita ou uma escolha política, e não o trabalhador comum?\n3. Tem fonte pra cada fato?\n4. Passa longe de todas as linhas vermelhas?\n5. Se a pauta é sensível, a nossa linha sobre ela já foi combinada no grupo?\nTudo sim? Manda pra checagem.',
       },
       treino: 'Pega uma notícia da semana e responde as 5 perguntas do teste da linha sobre ela. Se travar em alguma, puxa o assunto no grupo.',
+      telas: [
+        { tipo: 'abertura', titulo: 'Todo conteúdo tem *lado*.', texto: 'Quem diz que não tem só tá escondendo o dele.' },
+        { tipo: 'frase', texto: 'Essa aula é sobre o *nosso*.', apoio: 'Pra quem a gente fala, com que olhar e o que a gente nunca faz. É daqui que sai o "linha política ok" de todo checklist.' },
+        {
+          tipo: 'escolha',
+          pergunta: 'Pra quem a gente fala?',
+          opcoes: [
+            { texto: 'Pra militância que já concorda com a gente', explicacao: 'Quem já tá com a gente não precisa ser convencido. Falar só pra eles é eco.' },
+            { texto: 'Pra classe trabalhadora que ainda não tá com a gente', certa: true, explicacao: 'A juventude da quebrada, o entregador, a professora, o tio do zap.' },
+            { texto: 'Pra direita, pra ganhar o debate com ela', explicacao: 'Debate com a direita vira palco pra ela. A gente fala com quem tá no meio.' },
+          ],
+        },
+        { tipo: 'frase', texto: 'Fala *com* eles, não *sobre* eles.' },
+        { tipo: 'lista', titulo: 'Nosso eixo: a luta de classes', itens: ['Quem *ganha*?', 'Quem *perde*?', 'Quem *paga a conta*?'] },
+        { tipo: 'frase', texto: 'Raça e povos indígenas entram onde *explicam* a pauta.', apoio: 'No Brasil, isso explica muita coisa. Mas não é carimbo pra colar em tudo.' },
+        {
+          tipo: 'certoerrado',
+          afirmacao: 'O tio do zap que compartilhou fake news é o nosso inimigo.',
+          verdadeiro: false,
+          explicacao: 'O alvo é o capital, a burguesia e a direita organizada. O tio do zap é alguém pra ganhar, não pra humilhar.',
+        },
+        {
+          tipo: 'escolha',
+          pergunta: 'Qual dessas críticas ao governo é a nossa?',
+          opcoes: [
+            { texto: '"O PT é um bando de traidor vendido."', explicacao: 'Moraliza, não explica nada e repete o discurso da direita.' },
+            { texto: '"Melhor nem falar do PT, pra não ajudar a direita."', explicacao: 'Nossa posição é combativa. Ficar calado não é linha.' },
+            { texto: '"O ajuste fiscal aperta o investimento social pra garantir os juros. Quem paga a conta é a gente."', certa: true, explicacao: 'Critica a escolha política e mostra quem perde.' },
+          ],
+        },
+        { tipo: 'frase', texto: 'Combativos com a esquerda institucional, *sem moralismo*.', apoio: 'A gente critica escolhas: ajuste fiscal, alianças, promessa que não foi cumprida.' },
+        { tipo: 'frase', texto: 'A gente fala de *tudo*.', apoio: 'Mas cada assunto tem uma linha. Pauta sensível e tu não sabe a nossa posição? Levanta no grupo antes de produzir. A linha a gente constrói junto.' },
+        {
+          tipo: 'lista',
+          titulo: 'Linhas vermelhas: nunca passam na checagem',
+          alerta: true,
+          itens: ['Informação falsa ou sem fonte', 'Ataque pessoal ou exposição de gente comum', 'Racismo, machismo, LGBTfobia ou capacitismo', 'Humilhar a própria classe', 'Incitar violência (também dá problema jurídico)'],
+        },
+        {
+          tipo: 'certoerrado',
+          afirmacao: 'Uma piada racista "de leve" pode, se ajudar a pauta a viralizar.',
+          verdadeiro: false,
+          explicacao: 'Nem de brincadeira. Linha vermelha não tem exceção.',
+        },
+        {
+          tipo: 'teste',
+          titulo: 'O teste da linha: antes de mandar pra checagem',
+          perguntas: [
+            'Fica claro quem ganha, quem perde e quem paga a conta?',
+            'A crítica mira o capital, a direita ou uma escolha política, e não o trabalhador comum?',
+            'Tem fonte pra cada fato?',
+            'Passa longe de todas as linhas vermelhas?',
+            'Se a pauta é sensível, a nossa linha sobre ela já foi combinada no grupo?',
+          ],
+          copiar:
+            'TESTE DA LINHA\n1. Fica claro quem ganha, quem perde e quem paga a conta?\n2. A crítica mira o capital, a direita ou uma escolha política, e não o trabalhador comum?\n3. Tem fonte pra cada fato?\n4. Passa longe de todas as linhas vermelhas?\n5. Se a pauta é sensível, a nossa linha sobre ela já foi combinada no grupo?\nTudo sim? Manda pra checagem.',
+        },
+        { tipo: 'treino', texto: 'Pega uma notícia da semana e passa ela no teste da linha. Travou em alguma pergunta? Puxa o assunto no grupo.' },
+      ],
     },
   },
   a('b3', 'base', 0, 'Segurança digital para quem produz', 'Produzir sem expor rosto, voz, casa ou rotina; verificação em duas etapas; como moderar comentários e o que fazer diante de ataques organizados e denúncias em massa.'),

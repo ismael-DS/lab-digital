@@ -73,7 +73,7 @@ export default function AulaView({ aula }: { aula: Aula }) {
         </div>
       )}
 
-      {c ? (
+      {c?.apenasVideo ? null : c ? (
         <>
           <section className="aula-bloco" style={{ borderLeft: '2px solid var(--ferrugem)', paddingLeft: 12 }}>
             <span className="num" style={{ color: 'var(--ferrugem-texto)' }}>01 · gancho</span>
