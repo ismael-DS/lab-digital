@@ -263,7 +263,7 @@ export const AULAS: Aula[] = [
           itens: ['*IBGE*: desemprego, renda e inflação', '*Banco Central*: Selic, juros e dívida pública', '*Dieese*: salário mínimo necessário e cesta básica', '*Tesouro Transparente*: pra onde vai o orçamento'],
         },
 
-        { tipo: 'capitulo', titulo: 'Nossa linha nas pautas quentes', texto: 'Toda pauta passa pelo mesmo método. E as principais já têm linha definida.' },
+        { tipo: 'capitulo', titulo: 'Nossa linha nas pautas quentes', texto: 'Toda pauta passa pelo mesmo método. E cada pauta tem a sua linha, numa tela só.' },
         {
           tipo: 'lista',
           titulo: 'O método em 4 perguntas',
@@ -271,20 +271,71 @@ export const AULAS: Aula[] = [
         },
         {
           tipo: 'lista',
-          titulo: 'Pauta: ajuste fiscal e arcabouço',
-          itens: ['Linha: *contra o ajuste*, venha de onde vier', 'Mostra: trava o gasto social e protege o juro', 'Não cai em: "gastança" (discurso da direita) nem "é o possível" (discurso do governo)'],
+          titulo: 'Economia: ajuste, juros e Banco Central',
+          itens: ['Linha: *contra o ajuste*, venha de onde vier', 'Mostra: trava o gasto social e *protege o juro*; o BC "independente" é independente do povo, não do mercado', 'Não cai em: "gastança" (discurso da direita) nem "é o possível" (discurso do governo)'],
         },
         {
           tipo: 'lista',
-          titulo: 'Pauta: juros e Banco Central',
-          itens: ['Linha: o BC "independente" é *independente do povo*, não do mercado', 'Mostra: quem ganha com a Selic alta', 'Não cai em: culpar só uma pessoa; o problema é o modelo'],
+          titulo: 'Trabalho: 6x1, aplicativos e informalidade',
+          itens: ['Linha: *fim da escala 6x1*, é concreta e une a classe', 'Mostra: o entregador de aplicativo é *assalariado disfarçado* de empreendedor', 'Não cai em: romantizar o "trabalhar pra si"'],
+        },
+        { tipo: 'frase', texto: 'Segurança pública: violência *não é uma coisa só*.', apoio: 'Cada tipo de crime pede uma solução diferente, no curto, médio e longo prazo. Encarceramento em massa e operação na favela não resolvem nenhum deles.' },
+        {
+          tipo: 'lista',
+          titulo: 'Uma solução pra cada problema',
+          itens: [
+            'Facção é *empresa*: asfixia financeira, rastrear de onde vêm as armas, investigação e inteligência',
+            'Roubo e furto: atacar a *receptação* (desmanche, celular roubado bloqueado), iluminação, policiamento onde tem assalto',
+            'Violência contra a mulher: *rede de proteção* que funcione, medida protetiva fiscalizada, debate na escola contra a misoginia',
+            'Prender jovem por pequeno delito é *entregar mão de obra* pra facção',
+          ],
+        },
+        {
+          tipo: 'escolha',
+          pergunta: 'O que mais enfraquece uma facção?',
+          opcoes: [
+            { texto: 'Operação policial na favela, com mais confronto', explicacao: 'Quem morre é o da ponta, que é substituído no dia seguinte. A liderança não tá trocando tiro.' },
+            { texto: 'Seguir o dinheiro: lavagem, bens e quem lucra com ela', certa: true, explicacao: 'Facção movimenta bilhões e precisa do sistema oficial pra lavar. É aí que ela sente.' },
+            { texto: 'Reduzir a maioridade penal', explicacao: 'Joga o jovem em presídio dominado por facção. É recrutamento, não solução.' },
+          ],
         },
         {
           tipo: 'lista',
-          titulo: 'Pauta: o novo mandato de Lula (2027–2030)',
-          itens: ['Linha: *oposição de esquerda*, combativa e sem moralismo', 'Mostra: as escolhas (ajuste, alianças, juros) e quem paga por elas', 'Não cai em: torcer contra o país nem repetir a direita'],
+          titulo: 'Terra e território',
+          itens: ['Linha: *reforma agrária* e demarcação das terras indígenas e quilombolas; contra o marco temporal', 'Mostra: quem é dono da terra e *quem produz a comida*', 'Não cai em: "o agro sustenta o Brasil"'],
         },
-        { tipo: 'frase', texto: 'As outras pautas, a gente *fecha junto*.', apoio: 'Essa parte cresce com o grupo: cada pauta nova ganha a sua linha aqui depois de debatida.' },
+        {
+          tipo: 'lista',
+          titulo: 'Racismo e povos indígenas',
+          itens: ['Linha: o racismo *estrutura* a classe trabalhadora brasileira (Clóvis Moura)', 'Mostra: quem tá na base da pirâmide e quem morre primeiro', 'Não cai em: identitarismo liberal (representatividade em comercial de banco) nem "é tudo só classe"'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Mulheres e LGBT',
+          itens: ['Linha: violência e desigualdade são *parte da exploração*; defesa sem concessão', 'Aborto: *legal e seguro*. A decisão é da gestante, com direitos garantidos pra quem quer gestar e pra quem não quer', 'Não cai em: moralismo, nem pauta descolada da vida material'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Internacional',
+          itens: ['Linha: *anti-imperialista*. Na Palestina, é genocídio e colonização', 'Mostra: quem financia e quem lucra com a guerra; a América Latina como quintal dos EUA', 'Não cai em: *antissemitismo*. Isso é linha vermelha'],
+        },
+        {
+          tipo: 'certoerrado',
+          afirmacao: 'Criticar o Estado de Israel é antissemitismo.',
+          verdadeiro: false,
+          explicacao: 'Criticar um Estado e o seu projeto colonial é política. Antissemitismo é atacar judeus por serem judeus, e isso a gente nunca faz.',
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Privatização e serviços públicos',
+          itens: ['Linha: *contra privatizar*; SUS, educação, saneamento e Petrobras são soberania', 'Mostra: a tarifa que sobe e o serviço que piora *depois* de privatizado', 'Não cai em: defender o serviço público como ele tá; a gente defende e cobra'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Big techs e algoritmo',
+          itens: ['Linha: a gente usa a plataforma sabendo que *ela é do inimigo*', 'Mostra: quem lucra com os dados e quem decide o que tu vê', 'Não cai em: achar que o alcance é nosso; o nosso é a organização'],
+        },
+        { tipo: 'frase', texto: 'Pauta que não tá aqui? A gente *fecha junto*.', apoio: 'Leva pro grupo antes de produzir. Cada pauta nova ganha a sua linha aqui depois de debatida.' },
         {
           tipo: 'teste',
           titulo: 'O teste da linha: antes de mandar pra checagem',
