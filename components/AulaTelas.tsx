@@ -30,8 +30,16 @@ function precisaResponder(t: Tela, e: Estado) {
   return false;
 }
 
-function TelaView({ tela, e, set, estatico }: { tela: Tela; e: Estado; set: (e: Estado) => void; estatico?: boolean }) {
+function TelaView({ tela, e, set, estatico, rotuloParte = '' }: { tela: Tela; e: Estado; set: (e: Estado) => void; estatico?: boolean; rotuloParte?: string }) {
   switch (tela.tipo) {
+    case 'capitulo':
+      return (
+        <div className="tela-centro">
+          <span className="rec">{rotuloParte}</span>
+          <h1 className="tela-titulo"><Destaque texto={tela.titulo} /></h1>
+          {tela.texto && <p className="tela-apoio">{tela.texto}</p>}
+        </div>
+      );
     case 'abertura':
       return (
         <div className="tela-centro">
@@ -227,6 +235,30 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
     setComSom(somLigado());
   }, [aula.id]);
 
+  const inicios = telas.map((t, k) => (t.tipo === 'capitulo' ? k : -1)).filter((k) => k >= 0);
+  const totalPartes = inicios.length;
+  const parteDe = (k: number) => inicios.filter((x) => x <= k).length;
+  const chavePos = `lab-digital-pos-${aula.id}`;
+  const [retomou, setRetomou] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      const salvo = Number(localStorage.getItem(chavePos));
+      if (salvo > 0 && salvo < telas.length) {
+        setI(salvo);
+        setRetomou(salvo);
+      }
+    } catch {
+      // sem armazenamento
+    }
+  }, [chavePos, telas.length]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(chavePos, String(i >= telas.length ? 0 : i));
+    } catch {
+      // sem armazenamento
+    }
+  }, [i, chavePos, telas.length]);
+
   const fim = i >= telas.length;
   useEffect(() => {
     if (fim) {
@@ -274,7 +306,7 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
         <h1 className="titulo" style={{ fontSize: 26 }}>{aula.titulo}</h1>
         {telas.map((t, k) => (
           <section key={k} className="cartao" style={{ padding: 18 }}>
-            <TelaView tela={t} e={{}} set={() => undefined} estatico />
+            <TelaView tela={t} e={{}} set={() => undefined} estatico rotuloParte={`parte ${parteDe(k)} de ${totalPartes}`} />
           </section>
         ))}
       </main>
@@ -293,16 +325,30 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
         else if (dx > 60) voltar();
       }}
     >
-      <div className="segmentos" aria-hidden="true">
-        {telas.map((_, k) => (
-          <i key={k} className={k < i ? 'cheio' : k === i ? 'atual' : ''} />
-        ))}
-      </div>
+      {totalPartes > 1 ? (
+        <div className="segmentos" aria-hidden="true">
+          {inicios.map((ini, p) => {
+            const fimP = inicios[p + 1] ?? telas.length;
+            const frac = Math.max(0, Math.min(1, (i - ini + (i >= ini ? 1 : 0)) / (fimP - ini)));
+            return (
+              <i key={p} className={i >= fimP ? 'cheio' : ''}>
+                {i >= ini && i < fimP && <b style={{ position: 'absolute', inset: 0, background: 'var(--ambar)', transform: `scaleX(${frac})`, transformOrigin: 'left', transition: 'transform .3s' }} />}
+              </i>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="segmentos" aria-hidden="true">
+          {telas.map((_, k) => (
+            <i key={k} className={k < i ? 'cheio' : k === i ? 'atual' : ''} />
+          ))}
+        </div>
+      )}
       <header className="player-topo">
         <Link href="/lab/" aria-label="Fechar aula e voltar ao mapa" className="player-icone">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </Link>
-        <span className="mono pequeno muted">{codigoAula(aula)} · {aula.titulo}</span>
+        <span className="mono pequeno muted">{codigoAula(aula)}{totalPartes > 1 && !fim ? ` · parte ${parteDe(i)} de ${totalPartes}` : ` · ${aula.titulo}`}</span>
         <button
           className="player-icone"
           aria-label={comSom ? 'Desligar sons' : 'Ligar sons'}
@@ -334,7 +380,17 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
             </div>
           </div>
         ) : (
-          <TelaView tela={tela} e={e} set={setE} />
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column' }}>
+            {retomou !== null && i === retomou && (
+              <p className="tela-dica" style={{ marginTop: 8 }}>
+                Retomando de onde tu parou.{' '}
+                <button className="link-botao" style={{ padding: 0, minHeight: 0, fontSize: 13 }} onClick={() => { setRetomou(null); setI(0); }}>
+                  Começar do início
+                </button>
+              </p>
+            )}
+            <TelaView tela={tela} e={e} set={setE} rotuloParte={`parte ${parteDe(i)} de ${totalPartes}`} />
+          </div>
         )}
       </section>
 

@@ -5,6 +5,7 @@
 export type TrilhaId = 'base' | 'alcance' | 'roteiro' | 'video' | 'design';
 
 export type Tela =
+  | { tipo: 'capitulo'; titulo: string; texto?: string } // abre uma parte da aula
   | { tipo: 'abertura'; titulo: string; texto?: string }
   | { tipo: 'frase'; texto: string; apoio?: string } // *palavra* = destaque
   | { tipo: 'lista'; titulo: string; itens: string[]; alerta?: boolean }
@@ -100,7 +101,7 @@ export const AULAS: Aula[] = [
     },
   },
   {
-    ...a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab: para quem falamos, contra o quê, e o que não fazemos (fake news, ataque pessoal, moralismo no lugar de luta de classes).'),
+    ...a('b2', 'base', 0, 'De que lado a gente fala', 'A linha política do Lab em 5 partes: de que lado a gente fala; Estado, democracia e eleições; organização e teoria; raio-x da economia; e a nossa linha nas pautas quentes.'),
     conteudo: {
       gancho:
         'Camarada, todo conteúdo tem lado. Quem diz que não tem só tá escondendo o dele. Essa aula é sobre o nosso: pra quem a gente fala, com que olhar e o que a gente nunca faz. É daqui que sai o "linha política ok" que tu vai ver em todo checklist.',
@@ -122,8 +123,9 @@ export const AULAS: Aula[] = [
       },
       treino: 'Pega uma notícia da semana e responde as 5 perguntas do teste da linha sobre ela. Se travar em alguma, puxa o assunto no grupo.',
       telas: [
+        { tipo: 'capitulo', titulo: 'De que lado a gente fala', texto: 'Pra quem a gente fala, com que olhar e o que a gente nunca faz.' },
         { tipo: 'abertura', titulo: 'Todo conteúdo tem *lado*.', texto: 'Quem diz que não tem só tá escondendo o dele.' },
-        { tipo: 'frase', texto: 'Essa aula é sobre o *nosso*.', apoio: 'Pra quem a gente fala, com que olhar e o que a gente nunca faz. É daqui que sai o "linha política ok" de todo checklist.' },
+        { tipo: 'frase', texto: 'Essa aula é sobre o *nosso*.', apoio: 'É daqui que sai o "linha política ok" de todo checklist. São 5 partes curtas, e o site guarda onde tu parou.' },
         {
           tipo: 'escolha',
           pergunta: 'Pra quem a gente fala?',
@@ -165,6 +167,124 @@ export const AULAS: Aula[] = [
           verdadeiro: false,
           explicacao: 'Nem de brincadeira. Linha vermelha não tem exceção.',
         },
+
+        { tipo: 'capitulo', titulo: 'Estado, democracia e eleições', texto: 'Como um leninista lê o Estado, e por que isso muda o jeito de fazer conteúdo.' },
+        { tipo: 'frase', texto: 'O Estado *não é neutro*.', apoio: 'É o instrumento com que uma classe organiza o seu domínio sobre as outras. Lênin desenvolve isso em "O Estado e a Revolução", de 1917.' },
+        { tipo: 'frase', texto: 'A democracia burguesa é a *forma mais estável* desse domínio.', apoio: 'Tem eleição e tem direito no papel. Mas o essencial (juros, orçamento, propriedade) não passa pelo teu voto.' },
+        {
+          tipo: 'lista',
+          titulo: 'Quem decide de fato',
+          itens: [
+            'O Banco Central "independente" segurou a Selic em *13,75%* na última reunião de 2026',
+            'O setor público pagou *R$ 1,2 trilhão* em juros em 12 meses, até outubro de 2026',
+            'O arcabouço fiscal põe teto no gasto social, mas *não põe teto nos juros*',
+          ],
+        },
+        { tipo: 'frase', texto: 'Mas ela *afeta a tua vida*.', apoio: 'Salário mínimo, aposentadoria, SUS, polícia, orçamento da escola. Por isso a gente não ignora: disputa, denuncia e defende cada direito que a luta arrancou.' },
+        {
+          tipo: 'escolha',
+          pergunta: 'Diante da democracia burguesa, a nossa posição é:',
+          opcoes: [
+            { texto: 'Defender ela como está, contra a extrema direita', explicacao: 'Isso transforma o limite em horizonte. A extrema direita se combate com organização, não com ilusão no regime.' },
+            { texto: 'Ignorar: eleição é farsa, tanto faz', explicacao: 'Esse é o esquerdismo que Lênin criticou. "Tanto faz" não é a realidade de quem depende do SUS.' },
+            { texto: 'Disputar e denunciar, sem ilusão de que a mudança estrutural sai dali', certa: true, explicacao: 'A gente ocupa o espaço, usa como tribuna e mostra os limites dele.' },
+          ],
+        },
+        { tipo: 'frase', texto: '*Esquerdismo*, a doença infantil.', apoio: 'Em 1920, Lênin escreveu contra comunistas que se recusavam a atuar no parlamento e nos sindicatos "reacionários". Pra ele, recusar era abandonar as massas exatamente onde elas estão.' },
+        { tipo: 'frase', texto: 'O parlamento é *tribuna*, não caminho.', apoio: 'Eleição e mandato servem pra denunciar, organizar e apresentar o programa. A transformação estrutural vem da organização da classe, fora dali.' },
+        {
+          tipo: 'lista',
+          titulo: 'Quem a gente fortalece',
+          itens: [
+            'Candidaturas com *compromisso programático* socialista, e não só discurso',
+            'Partidos como *UP, PCB e PSTU*',
+            'Nomes como *Jones Manoel* (PSOL) e *Humberto Matos*',
+            'Critério acima da sigla: *programa, prática e independência* em relação ao governo e ao mercado',
+          ],
+        },
+        {
+          tipo: 'certoerrado',
+          afirmacao: 'Se o candidato é de esquerda, a gente apoia.',
+          verdadeiro: false,
+          explicacao: 'Rótulo não basta. A pergunta é: qual o programa? Ele enfrenta o ajuste fiscal e os juros, ou administra a crise pros de cima?',
+        },
+        { tipo: 'frase', texto: 'Cuidado jurídico: *pedido de voto* só na campanha.', apoio: 'Fora do período eleitoral (que começa em 16 de agosto do ano da eleição), dá pra falar de candidaturas, programas e posições, mas não pedir voto explícito. E defender a superação da democracia burguesa é posição política; o que a lei pune é tentar derrubar o Estado com violência ou grave ameaça.' },
+
+        { tipo: 'capitulo', titulo: 'Organização e teoria', texto: 'Por que nosso conteúdo serve ao coletivo, e de onde vem o nosso jeito de pensar.' },
+        { tipo: 'frase', texto: 'Leninismo é, antes de tudo, *organização*.', apoio: 'Conteúdo aqui não é vitrine de influenciador. É ferramenta pra trazer gente pra dentro e fortalecer o coletivo.' },
+        { tipo: 'frase', texto: 'A linha é decidida *junto* e defendida por *todo mundo*.', apoio: 'É o centralismo democrático aplicado ao conteúdo: debate livre no grupo, unidade na hora de publicar.' },
+        {
+          tipo: 'certoerrado',
+          afirmacao: 'Se eu discordo da linha do grupo, posso postar a minha versão em collab com o Afropin.',
+          verdadeiro: false,
+          explicacao: 'Discordância a gente leva pro grupo e debate. Pra fora, a gente fala com uma voz só.',
+        },
+        { tipo: 'frase', texto: 'O marxismo *não é receita de bolo*.', apoio: 'O Brasil é sui generis: escravidão, latifúndio, dependência. A teoria é método pra ler a nossa realidade, não fórmula pra copiar de outro país.' },
+        {
+          tipo: 'lista',
+          titulo: 'Nossas referências',
+          itens: [
+            'Clássicos: *Marx e Lênin*',
+            'Revolucionários: *Mao, Gramsci e Enver Hoxha*',
+            'Brasil: *Clóvis Moura*',
+            'Hoje: *Jones Manoel, Nildo Ouriques e Lula Falcão*',
+          ],
+        },
+        { tipo: 'frase', texto: 'A gente foge do *revisionismo*.', apoio: 'Teoria que abandona a luta de classes e a revolução pra caber na ordem. Na dúvida sobre uma referência, pergunta no grupo antes de usar.' },
+        {
+          tipo: 'escolha',
+          pergunta: 'Como abrir um vídeo sobre imperialismo pro tio do zap?',
+          opcoes: [
+            { texto: '"Imperialismo é a fase superior do capitalismo, segundo Lênin."', explicacao: 'Tá certo, mas ele desliga no segundo 2. O conceito vem depois.' },
+            { texto: '"Por que a gasolina sobe quando o dólar sobe, se o petróleo é nosso?"', certa: true, explicacao: 'Começa pela vida dele e chega no conceito. É assim que se traduz sem perder a teoria.' },
+            { texto: '"Os Estados Unidos são do mal."', explicacao: 'Moraliza e não explica nada.' },
+          ],
+        },
+
+        { tipo: 'capitulo', titulo: 'Raio-x da economia', texto: 'Os números de dezembro de 2026 que tu precisa ter na ponta da língua. Essa parte é atualizada quando eles mudarem.' },
+        { tipo: 'frase', texto: 'Desemprego no *menor nível da série*: 5,1%.', apoio: 'Trimestre até outubro de 2026, segundo o IBGE. Vale perguntar sempre: que emprego é esse, com que salário e com que direitos?' },
+        { tipo: 'frase', texto: 'A inflação deve fechar 2026 *acima da meta*.', apoio: 'O mercado projeta IPCA de 5,18% no ano, e o teto da meta é 4,5%. Comida e conta de luz pesam mais no bolso de quem ganha menos.' },
+        { tipo: 'frase', texto: 'Selic em *13,75%*.', apoio: 'O Banco Central manteve a taxa na última reunião de 2026. Juro alto encarece o crédito, freia o emprego e engorda quem vive de renda.' },
+        { tipo: 'frase', texto: '*R$ 1,2 trilhão* em juros em 12 meses.', apoio: 'É o que o setor público pagou de juros até outubro de 2026: 9% de tudo que o país produz. Esse dinheiro vai pra quem tem título da dívida: bancos e fundos.' },
+        {
+          tipo: 'escolha',
+          pergunta: 'Só em janeiro de 2026, os juros da dívida custaram quanto do orçamento anual da Saúde?',
+          opcoes: [
+            { texto: '5%', explicacao: 'Muito mais.' },
+            { texto: '25%', certa: true, explicacao: 'Cerca de R$ 63 bilhões em juros só em janeiro: um quarto do que a Saúde tem pro ano inteiro.' },
+            { texto: '60%', explicacao: 'Menos, mas ainda assim um absurdo.' },
+          ],
+        },
+        { tipo: 'frase', texto: 'E o ajuste fiscal *corta do outro lado*.', apoio: 'O PLP 299, aprovado no fim de 2026, baixa de 2,5% pra 2% ao ano o crescimento real do gasto público e deixa o governo travar despesas pra fazer superávit. O juro fica fora desse limite.' },
+        { tipo: 'frase', texto: 'A conta é simples: *trava o social, libera o juro*.', apoio: 'É essa contradição que a gente mostra em toda pauta econômica.' },
+        {
+          tipo: 'lista',
+          titulo: 'Teu kit de dados',
+          itens: ['*IBGE*: desemprego, renda e inflação', '*Banco Central*: Selic, juros e dívida pública', '*Dieese*: salário mínimo necessário e cesta básica', '*Tesouro Transparente*: pra onde vai o orçamento'],
+        },
+
+        { tipo: 'capitulo', titulo: 'Nossa linha nas pautas quentes', texto: 'Toda pauta passa pelo mesmo método. E as principais já têm linha definida.' },
+        {
+          tipo: 'lista',
+          titulo: 'O método em 4 perguntas',
+          itens: ['O que aconteceu, *com fonte*?', 'Quem ganha, quem perde, quem *paga a conta*?', 'Qual *contradição* o governo e a direita escondem?', 'Qual a nossa *saída*: organização e luta, não só denúncia'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Pauta: ajuste fiscal e arcabouço',
+          itens: ['Linha: *contra o ajuste*, venha de onde vier', 'Mostra: trava o gasto social e protege o juro', 'Não cai em: "gastança" (discurso da direita) nem "é o possível" (discurso do governo)'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Pauta: juros e Banco Central',
+          itens: ['Linha: o BC "independente" é *independente do povo*, não do mercado', 'Mostra: quem ganha com a Selic alta', 'Não cai em: culpar só uma pessoa; o problema é o modelo'],
+        },
+        {
+          tipo: 'lista',
+          titulo: 'Pauta: o novo mandato de Lula (2027–2030)',
+          itens: ['Linha: *oposição de esquerda*, combativa e sem moralismo', 'Mostra: as escolhas (ajuste, alianças, juros) e quem paga por elas', 'Não cai em: torcer contra o país nem repetir a direita'],
+        },
+        { tipo: 'frase', texto: 'As outras pautas, a gente *fecha junto*.', apoio: 'Essa parte cresce com o grupo: cada pauta nova ganha a sua linha aqui depois de debatida.' },
         {
           tipo: 'teste',
           titulo: 'O teste da linha: antes de mandar pra checagem',
@@ -178,7 +298,7 @@ export const AULAS: Aula[] = [
           copiar:
             'TESTE DA LINHA\n1. Fica claro quem ganha, quem perde e quem paga a conta?\n2. A crítica mira o capital, a direita ou uma escolha política, e não o trabalhador comum?\n3. Tem fonte pra cada fato?\n4. Passa longe de todas as linhas vermelhas?\n5. Se a pauta é sensível, a nossa linha sobre ela já foi combinada no grupo?\nTudo sim? Manda pra checagem.',
         },
-        { tipo: 'treino', texto: 'Pega uma notícia da semana e passa ela no teste da linha. Travou em alguma pergunta? Puxa o assunto no grupo.' },
+        { tipo: 'treino', texto: 'Pega uma notícia da semana e passa ela pelo método das 4 perguntas e pelo teste da linha. Travou em alguma? Puxa o assunto no grupo.' },
       ],
     },
   },
