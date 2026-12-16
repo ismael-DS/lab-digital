@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { aulasDe, codigoAula, missaoDe, type Aula, type Tela } from '@/lib/curriculo';
 import { comItem, registrarVisita, useProgresso } from '@/lib/progresso';
 import { definirSom, som, somLigado } from '@/lib/som';
+import { definirVoz, falar, falaDaTela, parar, temVoz, vozLigada } from '@/lib/voz';
 
 // *palavra* vira destaque aceso
 function Destaque({ texto }: { texto: string }) {
@@ -220,12 +221,35 @@ function IconeSom({ ligado }: { ligado: boolean }) {
   );
 }
 
+function IconeVoz({ ligada }: { ligada: boolean }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 5h16v11H9l-5 4z" />
+      {ligada ? <path d="M8 9h8M8 12h5" /> : <path d="M3 3l18 18" />}
+    </svg>
+  );
+}
+
+function falaDoRetorno(tela: Tela, resposta: number | boolean) {
+  if (tela.tipo === 'escolha' && typeof resposta === 'number') {
+    const o = tela.opcoes[resposta];
+    if (o.certa) return `Isso, compa. ${o.explicacao}`;
+    return `Não é por aí. ${o.explicacao} A nossa: ${tela.opcoes.find((x) => x.certa)?.texto ?? ''}`;
+  }
+  if (tela.tipo === 'certoerrado') {
+    return `${resposta === tela.verdadeiro ? 'Acertou.' : 'Errou, mas bora entender.'} ${tela.explicacao}`;
+  }
+  return '';
+}
+
 export default function AulaTelas({ aula }: { aula: Aula }) {
   const telas = aula.conteudo!.telas!;
   const [i, setI] = useState(0);
   const [estados, setEstados] = useState<Estado[]>(() => telas.map(() => ({})));
   const [lista, setLista] = useState(false);
   const [comSom, setComSom] = useState(true);
+  const [comVoz, setComVoz] = useState(false);
+  const [vozOk, setVozOk] = useState(false);
   const [, set] = useProgresso();
   const toque = useRef<number | null>(null);
   const comecou = useRef(false);
@@ -233,6 +257,9 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
   useEffect(() => {
     registrarVisita(aula.id);
     setComSom(somLigado());
+    setVozOk(temVoz());
+    setComVoz(temVoz() && vozLigada());
+    return () => parar();
   }, [aula.id]);
 
   const inicios = telas.map((t, k) => (t.tipo === 'capitulo' ? k : -1)).filter((k) => k >= 0);
@@ -274,6 +301,42 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
   const e = estados[i] ?? {};
   const travada = !fim && precisaResponder(tela, e);
   const setE = (novo: Estado) => setEstados((arr) => arr.map((x, k) => (k === i ? novo : x)));
+
+  const rotulo = totalPartes > 1 ? `Parte ${parteDe(i)} de ${totalPartes}` : '';
+  const falaAtual = () => {
+    if (fim) return `Transmissão concluída. ${aula.titulo}. Aula marcada como concluída no teu mapa.`;
+    if (tela.tipo === 'lista') {
+      const n = e.revelados ?? 1;
+      return `${tela.titulo}. ${tela.itens.slice(0, n).join('. ')}`;
+    }
+    return falaDaTela(tela, tela.tipo === 'capitulo' ? rotulo : '');
+  };
+  // Lê a tela quando ela abre, cada item revelado e o retorno das respostas.
+  const ant = useRef<{ i: number; rev?: number; resp?: number | boolean; voz: boolean } | null>(null);
+  useEffect(() => {
+    const a = ant.current;
+    ant.current = { i, rev: e.revelados, resp: e.resposta, voz: comVoz };
+    if (!comVoz) return;
+    if (!a || a.i !== i || !a.voz) {
+      falar(falaAtual());
+      return;
+    }
+    if (fim) return;
+    if (tela.tipo === 'lista' && a.rev !== e.revelados) falar(tela.itens[(e.revelados ?? 1) - 1]);
+    else if (a.resp !== e.resposta && e.resposta !== undefined) falar(falaDoRetorno(tela, e.resposta));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, fim, comVoz, e.revelados, e.resposta]);
+
+  function alternarVoz() {
+    const nova = !comVoz;
+    definirVoz(nova);
+    if (nova) {
+      // fala já no toque (o iPhone só libera a voz a partir de um toque)
+      ant.current = { i, rev: e.revelados, resp: e.resposta, voz: true };
+      falar(falaAtual());
+    }
+    setComVoz(nova);
+  }
 
   function avancar() {
     if (!comecou.current) {
@@ -349,6 +412,11 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </Link>
         <span className="mono pequeno muted">{codigoAula(aula)}{totalPartes > 1 && !fim ? ` · parte ${parteDe(i)} de ${totalPartes}` : ` · ${aula.titulo}`}</span>
+        {vozOk && (
+          <button className="player-icone" aria-label={comVoz ? 'Parar leitura em voz alta' : 'Ler a tela em voz alta'} aria-pressed={comVoz} onClick={alternarVoz}>
+            <IconeVoz ligada={comVoz} />
+          </button>
+        )}
         <button
           className="player-icone"
           aria-label={comSom ? 'Desligar sons' : 'Ligar sons'}
@@ -375,7 +443,7 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
               ) : missao ? (
                 <Link className="botao" href={`/lab/missao/${missao.id}/`}>● Ir para a missão</Link>
               ) : null}
-              <button className="botao botao-sec" onClick={() => setLista(true)}>Ver a aula inteira em lista</button>
+              <button className="botao botao-sec" onClick={() => { parar(); setLista(true); }}>Ver a aula inteira em lista</button>
               <Link className="link-botao" href="/lab/" style={{ textAlign: 'center' }}>Voltar ao mapa</Link>
             </div>
           </div>
@@ -405,7 +473,7 @@ export default function AulaTelas({ aula }: { aula: Aula }) {
         </footer>
       )}
       {!fim && (
-        <button className="link-botao player-lista" onClick={() => setLista(true)}>Ver em lista</button>
+        <button className="link-botao player-lista" onClick={() => { parar(); setLista(true); }}>Ver em lista</button>
       )}
     </main>
   );
